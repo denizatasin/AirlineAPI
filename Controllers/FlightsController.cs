@@ -125,12 +125,10 @@ public class FlightsController : ControllerBase
         return Ok(seatMap);
     }
     [Authorize(Roles ="Admin")]
-    [HttpPost("generate")]
-    public async Task<IActionResult> GenerateFlights(GenerateFlightsRequest request)
+    [HttpPost("bulk")]
+    public async Task<IActionResult> BulkCreate(BulkFlightsRequest request)
     {
-        var startDate=DateOnly.FromDateTime(DateTime.Now);
-        int created=await _flightService.GenerateFlightsAsync(startDate,request.Days);
-        _logger.LogInformation("{Created} flights generated for {Days} days starting {StartDate} via HTTP POST.",created,request.Days,startDate);
-        return Ok(new{created,days=request.Days,startDate});
+        var result=await _flightService.BulkCreateAsync(request);
+        return Ok(new{created=result.Created,skippedExisting=result.SkippedExisting,skippedPast=result.SkippedPast});
     }
 }

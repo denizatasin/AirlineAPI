@@ -21,9 +21,9 @@ public class FlightScheduleService : IFlightScheduleService
             return (true,null);
         }
         var availableAircrafts = await GetAvailableAircraftsAsync();
-        var table = string.Join("\n", availableAircrafts.Select(a => $"Id: {a.Id} | Model: {a.Model} | Capacity: {a.Capacity}"));
+        var table = string.Join("\n", availableAircrafts.Select(a => $"Id: {a.Id} | Kuyruk no: {a.TailNumber} | Model: {a.Model} | Kapasite: {a.Capacity}"));
 
-        var errorMessage = $"Aircraft with Id {aircraftId} does not exist.\n\nAvailable aircrafts:\n{table}";
+        var errorMessage = $"{aircraftId} numaralı uçak bulunamadı.\n\nBoşta olan uçaklar:\n{table}";
         return (false, errorMessage);
     }
     private static bool IsValidPrice(decimal price)
@@ -68,6 +68,44 @@ public class FlightScheduleService : IFlightScheduleService
 
         return new FlightNumberValidationResult(true, matchedDestination,null);
     }
+    public async Task<string?> GetNextFlightNumberAsync(string departure,string arrival)
+    {
+        bool depIst=string.Equals(departure,"Istanbul",StringComparison.OrdinalIgnoreCase);
+        bool arrIst=string.Equals(arrival,"Istanbul",StringComparison.OrdinalIgnoreCase);
+        if(depIst==arrIst)
+        {
+            return null; // İstanbul ↔ şehir değilse öneri yok
+        }
+        var city=depIst?arrival:departure;
+        var destination=await _context.Destinations.AsNoTracking()
+            .FirstOrDefaultAsync(d=>d.City.ToLower()==city.ToLower());
+        if(destination==null)
+        {
+            return null;
+        }
+        var existingNumbers=(await _context.FlightSchedules.AsNoTracking().Select(s=>s.FlightNumber).ToListAsync())
+            .Select(n=>int.TryParse(new string(n.Where(char.IsDigit).ToArray()),out var v)?v:-1)
+            .ToHashSet();
+        int wantedParity=depIst?0:1; // gidiş: çift sıra, dönüş: tek sıra
+        int? fallback=null;
+        for(int n=destination.RangeStart;n<=destination.RangeEnd;n++)
+        {
+            if(existingNumbers.Contains(n))
+            {
+                continue;
+            }
+            if((n-destination.RangeStart)%2==wantedParity)
+            {
+                return $"TK{n}";
+            }
+            fallback??=n;
+        }
+        if(fallback.HasValue)
+        {
+            return $"TK{fallback.Value}";
+        }
+        throw new InvalidOperationException($"{destination.City} için ayrılan uçuş numarası aralığı ({destination.RangeStart}-{destination.RangeEnd}) dolu. Şehirler sayfasından bu şehrin aralığını genişletin.");
+    }
     private async Task<(bool IsValid,string? errorMessage)> IsAircraftAssignedToDifferentCity(int aircraftId, string newCity, int? excludeScheduleId)
     {
         var existingSchedules = await _context.FlightSchedules
@@ -80,9 +118,10 @@ public class FlightScheduleService : IFlightScheduleService
             if (existing.Destination != null && existing.Destination.City != newCity)
             {
                 var availableAircrafts = await GetAvailableAircraftsAsync();
-                var table = string.Join("\n", availableAircrafts.Select(a => $"Id: {a.Id} | Model: {a.Model} | Capacity: {a.Capacity}"));
+                var table = string.Join("\n", availableAircrafts.Select(a => $"Id: {a.Id} | Kuyruk no: {a.TailNumber} | Model: {a.Model} | Kapasite: {a.Capacity}"));
 
-                var errorMessage = $"Aircraft {aircraftId} is already assigned to the Istanbul-{existing.Destination.City} route and cannot also be assigned to Istanbul-{newCity}.\n\nAvailable aircrafts:\n{table}";
+                var chosen = await _context.Aircrafts.FindAsync(aircraftId);
+                var errorMessage = $"{chosen?.TailNumber} kuyruk numaralı uçak (Id: {aircraftId}) zaten İstanbul-{existing.Destination.City} hattına atanmış, İstanbul-{newCity} hattına da atanamaz.\n\nBoşta olan uçaklar:\n{table}";
                 return (false, errorMessage);
             }
         }

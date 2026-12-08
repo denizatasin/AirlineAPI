@@ -26,6 +26,13 @@ public class FlightSchedulesController : ControllerBase
         var response=flightSchedules.Select(flightSchedule=>flightSchedule.ToResponse()).ToList();
         return Ok(response);
     }
+    [Authorize(Roles ="Admin")]
+    [HttpGet("next-number")]
+    public async Task<IActionResult> GetNextNumber([FromQuery]string departure,[FromQuery]string arrival)
+    {
+        var number=await _flightScheduleService.GetNextFlightNumberAsync(departure??"",arrival??"");
+        return Ok(new{flightNumber=number});
+    }
     [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<FlightScheduleResponse>> GetFlightSchedule(int id)

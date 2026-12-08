@@ -14,7 +14,9 @@ public interface IFlightService
     Task<bool> AddFlightAsync(Flight flight);
     Task<bool> UpdateFlightAsync(int id,DateOnly newDate);
     Task<bool> DeleteFlightAsync(int id);
-    Task<int> GenerateFlightsAsync(DateOnly startDate,int days);
+    Task<BulkFlightsResult> BulkCreateAsync(BulkFlightsRequest request);
     Task<SeatMapResponse?> GetSeatMapAsync(int flightId);
     Task<Dictionary<int,int>> GetAvailableSeatsAsync(IEnumerable<Flight> flights);
 }
+
+public record BulkFlightsResult(int Created,int SkippedExisting,int SkippedPast);

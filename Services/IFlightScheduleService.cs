@@ -9,4 +9,5 @@ public interface IFlightScheduleService
     Task<bool> AddFlightScheduleAsync(FlightSchedule flightSchedule);
     Task<bool> UpdateFlightScheduleAsync(int id, FlightSchedule updatedFlightSchedule);
     Task<bool> DeleteFlightScheduleAsync(int id);
+    Task<string?> GetNextFlightNumberAsync(string departure,string arrival);
 }

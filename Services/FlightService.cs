@@ -166,30 +166,63 @@ public class FlightService : IFlightService
         _logger.LogInformation("Flight ID {FlightId} deleted", id);
         return true;
     }
-        public async Task<int> GenerateFlightsAsync(DateOnly startDate,int days)
+    public async Task<BulkFlightsResult> BulkCreateAsync(BulkFlightsRequest request)
     {
-        var schedules=await _context.FlightSchedules.AsNoTracking().ToListAsync();
-        var endDate=startDate.AddDays(days-1);
-        var existingFlights=await _context.Flights
-            .Where(f=>f.Date>=startDate && f.Date<=endDate)
+        var ids=request.FlightScheduleIds.Distinct().ToList();
+        if(ids.Count==0)
+        {
+            throw new InvalidOperationException("En az bir uçuş hattı seçilmeli.");
+        }
+        if(request.EndDate<request.StartDate)
+        {
+            throw new InvalidOperationException("Bitiş tarihi başlangıç tarihinden önce olamaz.");
+        }
+        int totalDays=request.EndDate.DayNumber-request.StartDate.DayNumber+1;
+        if(totalDays>366)
+        {
+            throw new InvalidOperationException($"Tarih aralığı en fazla 366 gün olabilir (seçilen: {totalDays} gün).");
+        }
+        if(request.DaysOfWeek.Any(d=>d<0||d>6))
+        {
+            throw new InvalidOperationException("Geçersiz gün seçimi.");
+        }
+        var weekdays=request.DaysOfWeek.Count==0
+            ? Enum.GetValues<DayOfWeek>().ToHashSet()
+            : request.DaysOfWeek.Select(d=>(DayOfWeek)d).ToHashSet();
+
+        var schedules=await _context.FlightSchedules.AsNoTracking().Where(s=>ids.Contains(s.Id)).ToListAsync();
+        var missing=ids.Except(schedules.Select(s=>s.Id)).ToList();
+        if(missing.Count>0)
+        {
+            throw new InvalidOperationException($"Uçuş hattı bulunamadı (Id: {string.Join(", ",missing)}).");
+        }
+        var existing=await _context.Flights
+            .Where(f=>ids.Contains(f.FlightScheduleId) && f.Date>=request.StartDate && f.Date<=request.EndDate)
             .Select(f=>new{f.FlightScheduleId,f.Date})
             .ToListAsync();
-        var existingKeys=existingFlights.Select(f=>(f.FlightScheduleId,f.Date)).ToHashSet();
+        var existingKeys=existing.Select(f=>(f.FlightScheduleId,f.Date)).ToHashSet();
 
         var now=DateTime.Now;
+        int skippedExisting=0,skippedPast=0;
         var newFlights=new List<Flight>();
-        for(int i=0;i<days;i++)
+        for(int i=0;i<totalDays;i++)
         {
-            var date=startDate.AddDays(i);
+            var date=request.StartDate.AddDays(i);
+            if(!weekdays.Contains(date.DayOfWeek))
+            {
+                continue;
+            }
             foreach(var schedule in schedules)
             {
                 if(existingKeys.Contains((schedule.Id,date)))
                 {
+                    skippedExisting++;
                     continue;
                 }
                 var departure=date.ToDateTime(TimeOnly.FromTimeSpan(schedule.DepartureTime));
                 if(departure<now)
                 {
+                    skippedPast++;
                     continue;
                 }
                 newFlights.Add(new Flight{FlightScheduleId=schedule.Id,Date=date});
@@ -200,8 +233,7 @@ public class FlightService : IFlightService
             _context.Flights.AddRange(newFlights);
             await _context.SaveChangesAsync();
         }
-
-        _logger.LogInformation("Flights generated. Created: {Created}, Start date: {StartDate}, Days: {Days}",newFlights.Count,startDate,days);
-        return newFlights.Count;
+        _logger.LogInformation("Bulk flights created. Created: {Created}, SkippedExisting: {Existing}, SkippedPast: {Past}",newFlights.Count,skippedExisting,skippedPast);
+        return new BulkFlightsResult(newFlights.Count,skippedExisting,skippedPast);
     }
 }
