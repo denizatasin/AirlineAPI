@@ -1,0 +1,1711 @@
+/* ---------- Üst menü ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #c8102e;
+  color: #fff;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  font-size: 0.95rem;
+}
+
+button.link {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+button.link:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Sayfa ---------- */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page h1 {
+  margin: 0 0 16px;
+  color: #c8102e;
+}
+
+/* ---------- Tablo ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #c8102e;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f8fb;
+}
+
+.price {
+  font-weight: 600;
+}
+
+/* ---------- Mesaj kutuları ---------- */
+.message {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.message.error {
+  color: #b00020;
+  background: #fdecee;
+}
+
+.message.success {
+  color: #1b6e3a;
+  background: #e6f6ec;
+}
+
+/* ---------- Giriş / kayıt formu ---------- */
+.card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #c5cbd6;
+  border-radius: 6px;
+}
+
+form button[type='submit'] {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #c8102e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Adım 3 eklemeleri ---------- */
+.message {
+  white-space: pre-wrap; /* API'nin çok satırlı hata mesajları düzgün görünsün */
+}
+
+.hint {
+  margin: -8px 0 16px;
+  color: #5b6577;
+}
+
+.search {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+}
+
+button.small {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #c8102e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.small.danger {
+  background: #5b6577;
+}
+
+button.small:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #e8ebf1;
+}
+
+.badge.Booked {
+  background: #e6f6ec;
+  color: #1b6e3a;
+}
+
+.badge.CheckedIn {
+  background: #e3f0fd;
+  color: #17549b;
+}
+
+.badge.Cancelled {
+  background: #fdecee;
+  color: #b00020;
+}
+
+/* ---------- Adım 4: paneller ve uçuş arama ---------- */
+button.brand {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+button.link.active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.panel-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.page h2 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  color: #1c2434;
+}
+
+.page .hero {
+  padding: 32px 24px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #c8102e, #8f0b22);
+}
+
+.page .hero h1 {
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+.search-form {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.search-form label {
+  flex: 1;
+  min-width: 160px;
+}
+
+.search-form select {
+  color: #1c2434;
+  background: #fff;
+}
+
+.search-form .swap {
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  color: #c8102e;
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+form.search-form .search-button {
+  padding: 11px 24px;
+  background: #1c2434;
+}
+
+.hero-hint {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.admin-card {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-card p {
+  color: #5b6577;
+}
+
+/* ---------- Adım 5: tarih seçici ---------- */
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+}
+
+.date-field label {
+  flex: none;
+}
+
+.search-form input {
+  color: #1c2434;
+  background: #fff;
+}
+
+.hero .clear-date {
+  align-self: flex-start;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #fff;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Adım 6: admin uçuş listesi ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.filters > input:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filters label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.filters label.check input {
+  padding: 0;
+}
+
+.count {
+  margin: 0 0 12px;
+  color: #5b6577;
+  font-size: 0.9rem;
+}
+
+button.more {
+  display: block;
+  margin: 16px auto 0;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c8102e;
+  background: #fff;
+  border: 2px solid #c8102e;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* ---------- Adım 7: popüler rotalar ---------- */
+.route-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+button.route-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button.route-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.route-card .route-from {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.route-card .route-city {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.route-card .route-meta {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.route-card .route-price {
+  margin-top: auto;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tone-0 { background: linear-gradient(135deg, #c8102e, #8f0b22); }
+.tone-1 { background: linear-gradient(135deg, #1c2434, #3b4a6b); }
+.tone-2 { background: linear-gradient(135deg, #0f766e, #134e4a); }
+.tone-3 { background: linear-gradient(135deg, #b45309, #78350f); }
+.tone-4 { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+.tone-5 { background: linear-gradient(135deg, #0369a1, #0c4a6e); }
+
+button.back-link {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c8102e;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+/* ---------- Adım 8: rota kartlarında şehir fotoğrafı ---------- */
+.route-card .route-photo {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.route-card .route-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  padding: 14px 18px 18px;
+}
+/* ---------- Adım 9: biniş kartı ---------- */
+.ticket-list { display: flex; flex-direction: column; gap: 18px; }
+
+.ticket-card {
+  display: flex;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  border-left: 8px solid #c8102e;
+}
+.ticket-card.cancelled { border-left-color: #9ca3af; }
+.ticket-card.cancelled .ticket-main { opacity: 0.55; }
+.ticket-card.used { border-left-color: #1c2434; }
+.ticket-card.checkedin { border-left-color: #0f766e; }
+
+.ticket-main { flex: 1; padding: 18px 22px; }
+
+.ticket-brand { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; color: #c8102e; margin-bottom: 10px; }
+
+.ticket-route { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.ticket-city { display: flex; flex-direction: column; }
+.ticket-city strong { font-size: 1.6rem; line-height: 1.1; }
+.ticket-time { font-size: 1.1rem; font-weight: 600; }
+.ticket-plane { font-size: 1.6rem; color: #c8102e; }
+
+.ticket-details { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.ticket-label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+
+/* Kesik çizgili sağ taraf (koçan) */
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 230px;
+  padding: 18px;
+  background: #f9fafb;
+  border-left: 2px dashed #d1d5db;
+}
+.ticket-number { font-family: monospace; font-weight: 700; word-break: break-all; }
+.ticket-price { font-weight: 700; }
+.ticket-barcode {
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px);
+}
+.ticket-actions { display: flex; gap: 8px; margin-top: auto; }
+
+.status-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  color: #fff;
+  background: #6b7280;
+}
+.status-badge.booked { background: #15803d; }
+.status-badge.checkedin { background: #0f766e; }
+.status-badge.cancelled { background: #9ca3af; }
+.status-badge.used { background: #1c2434; }
+
+button.small.danger { background: #fff; color: #c8102e; border: 1px solid #c8102e; }
+
+@media (max-width: 640px) {
+  .ticket-card { flex-direction: column; border-left-width: 6px; }
+  .ticket-stub { width: auto; border-left: none; border-top: 2px dashed #d1d5db; }
+}
+
+/* Yazdırma: sadece seçilen bilet çıksın */
+@media print {
+  body.printing-one * { visibility: hidden; }
+  body.printing-one .print-target,
+  body.printing-one .print-target * { visibility: visible; }
+  body.printing-one .print-target { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+  .no-print { display: none !important; }
+}
+/* ---------- Adım 10: admin yönetim sayfaları ---------- */
+.crud-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.crud-toolbar .crud-search {
+  flex: 1;
+}
+
+.crud-form {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.crud-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.crud-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.crud-buttons button[type='submit'] {
+  padding: 10px 22px;
+}
+
+td.row-actions button + button {
+  margin-left: 8px;
+}
+
+/* Dar ekranda üst menü taşmasın */
+.navbar {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* Biletler tablosundaki durum seçim kutusu */
+select.status-select {
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Adım 11: koltuk seçimi ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 32px);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+  margin: 0 0 4px;
+}
+
+.modal-header p {
+  margin: 0;
+  color: #5b6577;
+  font-size: 0.95rem;
+}
+
+.modal-body {
+  flex: 1;
+  padding: 14px 20px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.modal-selection {
+  font-weight: 600;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.seat-scroll {
+  max-height: 420px;
+  margin-bottom: 14px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.seat-hint {
+  margin: 0 0 8px;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: #5b6577;
+}
+
+.seat-sample {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  background: #fff;
+}
+
+.seat-sample.taken {
+  background: #cbd5e1;
+  border-color: #cbd5e1;
+}
+
+.seat-sample.selected {
+  background: #c8102e;
+  border-color: #c8102e;
+}
+
+/* Uçak gövdesi (kuşbakışı): genişlik koltuk sayısına göre, dar gövde 1 / geniş gövde 2 koridor */
+.seat-wrap {
+  --seat: 26px;
+  --seat-first: 34px;
+  --seat-business: 30px;
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 58px;
+}
+
+/* Kanatlar (süs) */
+.seat-wrap::before,
+.seat-wrap::after {
+  content: '';
+  position: absolute;
+  top: 34%;
+  width: 62px;
+  height: 170px;
+  background: #dbe2ec;
+  z-index: 0;
+}
+
+.seat-wrap::before {
+  left: 0;
+  clip-path: polygon(100% 0, 100% 62%, 0 100%, 0 52%);
+}
+
+.seat-wrap::after {
+  right: 0;
+  clip-path: polygon(0 0, 0 62%, 100% 100%, 100% 52%);
+}
+
+.seat-plane {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 0 8px 14px;
+  background: #fbfcfe;
+  border: 2px solid #b6c2d4;
+  border-radius: 150px 150px 46px 46px / 190px 190px 46px 46px;
+  box-shadow: 0 2px 10px rgba(30, 41, 59, 0.12);
+}
+
+.seat-plane.narrow {
+  width: 270px;
+}
+
+.seat-plane.wide {
+  width: 390px;
+}
+
+.seat-nose,
+.seat-tail {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+/* Burun: kokpit camı süsü */
+.seat-nose {
+  height: 74px;
+  padding-top: 34px;
+  box-sizing: border-box;
+}
+
+.seat-nose span {
+  display: inline-block;
+  width: 56px;
+  padding: 2px 0;
+  background: #e2e8f0;
+  border-radius: 20px 20px 6px 6px;
+}
+
+.seat-tail {
+  margin-top: 8px;
+}
+
+.seat-cabin {
+  margin-bottom: 8px;
+  padding: 6px 0 4px;
+  border-radius: 10px;
+}
+
+.cabin-first .seat-blocks {
+  justify-content: center;
+  gap: 64px;
+}
+
+.seat-cabin-title {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.seat-cabin-title small {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.cabin-first {
+  background: #fff7e0;
+  color: #92660a;
+}
+
+.cabin-business {
+  background: #e8f0fe;
+  color: #1d4ed8;
+}
+
+.cabin-economy {
+  background: #eef0f4;
+  color: #475569;
+}
+
+/* Satır: [numara] [koltuk blokları, aradaki boşluk koridor] [numara] */
+.seat-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 22px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.seat-row-number {
+  text-align: center;
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.seat-blocks {
+  display: flex;
+  justify-content: space-between;
+}
+
+.seat-block {
+  display: flex;
+  gap: 3px;
+}
+
+.seat,
+.seat-gap {
+  width: var(--seat);
+  height: var(--seat);
+}
+
+.cabin-first .seat,
+.cabin-first .seat-gap {
+  width: var(--seat-first);
+  height: var(--seat-first);
+}
+
+.cabin-business .seat,
+.cabin-business .seat-gap {
+  width: var(--seat-business);
+  height: var(--seat-business);
+}
+
+button.seat {
+  padding: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #94a3b8;
+  border-radius: 7px 7px 4px 4px;
+  cursor: pointer;
+}
+
+button.seat:hover:not(:disabled) {
+  border-color: #c8102e;
+  color: #c8102e;
+}
+
+button.seat.taken {
+  color: #94a3b8;
+  background: #cbd5e1;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+button.seat.selected {
+  color: #fff;
+  background: #c8102e;
+  border-color: #c8102e;
+}
+
+.seat-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 560px) {
+  .seat-wrap {
+    --seat: 20px;
+    --seat-first: 26px;
+    --seat-business: 23px;
+    padding: 0;
+  }
+
+  .seat-wrap::before,
+  .seat-wrap::after {
+    display: none;
+  }
+
+  .seat-plane.narrow {
+    width: 220px;
+  }
+
+  .seat-plane.wide {
+    width: 300px;
+  }
+
+  button.seat {
+    font-size: 0.6rem;
+  }
+}
+
+.ticket-seat {
+  font-size: 1.1rem;
+}
+
+/* ---------- Adım 13: bakiye ---------- */
+.balance-chip {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.balance-chip:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.balance-chip b {
+  margin-left: 4px;
+}
+
+.modal-backdrop.top {
+  z-index: 110;
+}
+
+.modal.small-modal {
+  max-width: 400px;
+}
+
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quick-amounts button.active {
+  background: #c8102e;
+  color: #fff;
+}
+
+.balance-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.balance-input + .hint {
+  margin-top: 8px;
+}
+
+/* ---------- Adım 14: kayıt, profil, koltuk sayısı ---------- */
+.card.wide {
+  max-width: 680px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-section {
+  margin: 6px 0 -4px;
+  font-size: 1.05rem;
+  color: #c8102e;
+}
+
+input:disabled {
+  color: #5b6577;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.profile-card {
+  margin-bottom: 18px;
+}
+
+.profile-card h2 {
+  margin-top: 0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card strong {
+  font-size: 1.4rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5b6577;
+}
+
+.seats-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.seats-badge.low {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.seats-badge.full {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+button.small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Adım 15: mil puanı ---------- */
+.miles-chip {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.miles-box {
+  margin-bottom: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f0f6ff;
+  border: 1px solid #c7dcff;
+  border-radius: 8px;
+}
+
+.miles-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.miles-earn {
+  color: #166534;
+  font-weight: 600;
+}
+
+.miles-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.miles-check input {
+  width: auto;
+  padding: 0;
+}
+
+.miles-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.miles-slider input {
+  padding: 0;
+}
+
+.miles-box .hint {
+  margin: 8px 0 0;
+}
+
+.ticket-miles {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: #1d4ed8;
+}
+
+.miles-plus {
+  font-weight: 700;
+  color: #166534;
+}
+
+.miles-minus {
+  font-weight: 700;
+  color: #991b1b;
+}
+
+/* ---------- Adım 16: bilet sıralama / filtre ---------- */
+.ticket-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.chip {
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #c5cbd6;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button.chip.active {
+  color: #fff;
+  background: #c8102e;
+  border-color: #c8102e;
+}
+
+.sort-select {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-select select {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Adım 17: üyelik seviyeleri ---------- */
+.tier-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tier-badge.large {
+  padding: 6px 18px;
+  font-size: 1.1rem;
+}
+
+/* Classic: düz, sade */
+.tier-classic {
+  color: #374151;
+  background: #e5e7eb;
+  border-color: #cbd5e1;
+}
+
+/* Silver: gümüş parlaması */
+.tier-silver {
+  color: #1f2937;
+  background: linear-gradient(135deg, #9ca3af 0%, #f5f6f8 35%, #cfd4dc 60%, #8b929c 100%);
+  border-color: #8b929c;
+}
+
+/* Gold: altın */
+.tier-gold {
+  color: #4a3200;
+  background: linear-gradient(135deg, #b8860b 0%, #ffe27a 35%, #e6b800 62%, #9a6f00 100%);
+  border-color: #9a6f00;
+}
+
+/* Diamond: elmas mavisi, hafif parlayan */
+.tier-diamond {
+  color: #04435c;
+  background: linear-gradient(120deg, #5cc8ee 0%, #f0fdff 30%, #8fe3ff 52%, #e6fbff 70%, #38b6e8 100%);
+  background-size: 220% 100%;
+  border-color: #38b6e8;
+  animation: diamond-shine 5s ease-in-out infinite;
+}
+
+@keyframes diamond-shine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-diamond {
+    animation: none;
+  }
+}
+
+/* Navbar'daki mil kutusu seviyenin rengini alır */
+.balance-chip.miles-chip.tier-classic {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.balance-chip.miles-chip[class*='tier-']:not(.tier-classic) {
+  border-width: 1px;
+}
+
+/* Profil üyelik kartı */
+.tier-card {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tier-card.tier-classic {
+  background: #fff;
+  border-color: #cbd5e1;
+}
+
+.tier-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tier-card-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.tier-card-name {
+  font-size: 1.9rem;
+}
+
+.tier-card-miles {
+  text-align: right;
+}
+
+.tier-card-miles strong {
+  font-size: 1.5rem;
+}
+
+.tier-progress {
+  height: 10px;
+  margin: 14px 0 8px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tier-progress-bar {
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 999px;
+}
+
+.tier-card-note {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+}
+
+.tier-ladder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.tier-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  opacity: 0.75;
+}
+
+.tier-step.current {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.45);
+  opacity: 1;
+}
+
+/* ---------- Adım 18: mesajlarda satır sonları ---------- */
+.message {
+  white-space: pre-line;
+}
+
+/* Adım 18: Şifremi unuttum */
+.forgot-link {
+  display: block;
+  margin: 12px auto 0;
+}
+.card .hint {
+  color: #5b6b7f;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+/* Adım 20: Admin istatistikleri */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.dash-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.dash-stat-label { font-size: 0.85rem; color: #5b6577; }
+.dash-stat-value { font-size: 1.5rem; color: #c8102e; }
+.dash-stat-sub { font-size: 0.8rem; color: #7a8497; }
+
+.dash-panel {
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.dash-panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.dash-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dash-panel-head select { width: auto; }
+.dash-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+.dash-two .dash-panel { margin-bottom: 0; }
+.dash-two + .dash-panel { margin-top: 18px; }
+
+.col-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 200px;
+  padding-bottom: 22px;
+}
+.col {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.col-bar {
+  width: 100%;
+  min-height: 2px;
+  background: #c8102e;
+  border-radius: 3px 3px 0 0;
+  opacity: 0.85;
+}
+.col:hover .col-bar { opacity: 1; }
+.col-label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: #7a8497;
+  white-space: nowrap;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.bar-label { display: flex; flex-direction: column; font-weight: 600; }
+.bar-label small { font-weight: 400; color: #7a8497; }
+.bar-track { height: 12px; background: #eef0f4; border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: #c8102e; border-radius: 6px; }
+.bar-value { min-width: 150px; text-align: right; font-size: 0.9rem; color: #3b4558; white-space: nowrap; }
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Adım 21: Online check-in */
+.ticket-boarding {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fff4f5;
+  border: 1px dashed #c8102e;
+  border-radius: 8px;
+}
+.ticket-boarding strong { font-size: 1.3rem; color: #c8102e; }
+.ticket-checkin-info { margin-top: 12px; font-size: 0.85rem; color: #7a8497; }
+button.checkin { background: #1f8a4c; }
+.qr-code { display: block; image-rendering: pixelated; }
+
+/* Adım 23: ana sayfa bölümleri (Neden Deniz Airlines / Filomuz) */
+.home-section { margin-top: 40px; }
+.home-section h2 { font-size: 1.5rem; }
+
+.why-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.why-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #c8102e, #8f0b22);
+  border-radius: 12px;
+}
+.why-stats strong { font-size: 2.2rem; line-height: 1.1; }
+.why-stats span { font-size: 0.95rem; opacity: 0.9; }
+
+.why-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.why-feature {
+  padding: 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.why-icon { font-size: 1.6rem; }
+.why-feature h3 { margin: 8px 0 6px; font-size: 1.05rem; color: #1c2434; }
+.why-feature p { margin: 0; color: #5b6577; font-size: 0.92rem; }
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.fleet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.fleet-card h3 { margin: 12px 0 4px; font-size: 1.15rem; color: #1c2434; }
+.fleet-card p { margin: 0 0 10px; color: #5b6577; font-size: 0.92rem; }
+.fleet-more { margin-top: auto; font-weight: 700; color: #c8102e; }
+.fleet-card:hover .fleet-img { transform: scale(1.02); }
+.fleet-card .fleet-img { transition: transform 0.2s; }
+
+.fleet-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.fleet-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  background: linear-gradient(135deg, #1c2d52, #3a5a99);
+}
+.fleet-placeholder span { font-size: 2.4rem; }
+.fleet-placeholder small { opacity: 0.85; }
+
+.fleet-modal { position: relative; max-width: 820px; }
+.fleet-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #1c2434;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+}
+.fleet-modal-body { padding: 0 0 20px; }
+.fleet-hero { aspect-ratio: 2 / 1; border-radius: 14px 14px 0 0; }
+.fleet-modal-body > :not(.fleet-hero) { margin-left: 24px; margin-right: 24px; }
+.fleet-title { margin: 18px 24px 6px; }
+.fleet-count {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c8102e;
+  background: #fff4f5;
+  border-radius: 999px;
+}
+.fleet-text { margin-top: 12px; line-height: 1.6; color: #3b4558; }
+.fleet-glance-title { margin-top: 20px; margin-bottom: 10px; font-size: 1.2rem; color: #1c2434; }
+.fleet-glance {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.fleet-spec { display: flex; align-items: flex-start; gap: 10px; }
+.fleet-spec-icon { font-size: 1.5rem; line-height: 1.2; }
+.fleet-spec-label { display: block; font-size: 0.85rem; color: #5b6577; }
+.fleet-spec strong { font-size: 1.05rem; color: #1c2434; }
+.fleet-note { margin-top: 16px; font-size: 0.78rem; color: #7a8497; }
+
+@media (max-width: 760px) {
+  .fleet-grid { grid-template-columns: 1fr; }
+  .fleet-glance { grid-template-columns: repeat(2, 1fr); }
+  .why-stats strong { font-size: 1.6rem; }
+}
+
+/* Adım 27: footer ve bilgi sayfaları */
+.site-footer {
+  margin-top: 40px;
+  padding: 40px 16px 20px;
+  color: #fff;
+  background: #101a2a;
+}
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.site-footer h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li { margin-bottom: 6px; }
+.site-footer li button {
+  padding: 2px 0;
+  font-size: 0.95rem;
+  color: #d3dae6;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.site-footer li button:hover { color: #fff; text-decoration: underline; }
+.site-footer li button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 32px;
+  padding-top: 16px;
+  font-size: 0.85rem;
+  color: #9aa6ba;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+@media (max-width: 800px) {
+  .footer-columns { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 440px) {
+  .footer-columns { grid-template-columns: 1fr; }
+}
+
+.info-page { max-width: 760px; }
+.info-page .info-intro { margin: 0 0 20px; font-size: 1.1rem; color: #3b4558; }
+.info-page section { margin-bottom: 18px; }
+.info-page h2 { margin-bottom: 8px; }
+.info-page p, .info-page li { line-height: 1.6; color: #3b4558; }
+.info-page ul { padding-left: 22px; margin: 0; }
+
+/* Adım 29: arama kutusu, çoklu hat seçimi, tekrarlı uçuş */
+.search-select { position: relative; }
+.search-select-list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  margin: 2px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #c5cddb;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.search-select-list li { padding: 8px 12px; cursor: pointer; font-weight: 400; }
+.search-select-list li.active { background: #e8f0fb; }
+.search-select-list li.chosen { font-weight: 600; }
+.search-select-empty { color: #6b7589; cursor: default !important; padding: 8px 12px; list-style: none; }
+
+.mode-switch,
+.repeat-lines,
+.range-shortcuts,
+.weekday-picker,
+.repeat-preview { grid-column: 1 / -1; }
+.mode-switch { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.field-title { font-weight: 600; margin-right: 8px; }
+.range-shortcuts,
+.weekday-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.repeat-preview {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #eef4fc;
+  color: #1c3d6e;
+}
+.multi-select { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.multi-select-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.multi-select-count { margin-left: auto; font-weight: 600; color: #1c3d6e; }
+.multi-select-list {
+  margin: 0;
+  padding: 6px 10px;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #c5cddb;
+  border-radius: 8px;
+  background: #fff;
+}
+.multi-select-list li { padding: 4px 0; }
+.crud-form label.check {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+.crud-form label.check input { width: auto; margin: 0; }
+.multi-select-list label.check { display: flex; }
+.mode-switch label.check { font-weight: 600; }
