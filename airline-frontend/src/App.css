@@ -1709,3 +1709,6 @@ button.checkin { background: #1f8a4c; }
 .crud-form label.check input { width: auto; margin: 0; }
 .multi-select-list label.check { display: flex; }
 .mode-switch label.check { font-weight: 600; }
+
+/* Adım 31: uçak formu */
+.field-help { display: block; margin-top: 4px; font-weight: 400; color: #6b7589; }

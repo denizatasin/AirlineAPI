@@ -22,11 +22,18 @@ function emptyValues(fields) {
 //  onFieldChange   : yeni kayıt formunda bir alan değişince çağrılır (isteğe bağlı):
 //                    async (yeniDeğerler, değişenAlan) => ({ alan: değer }) | null
 //                    Dönen değerler forma yazılır; hata fırlatırsa mesaj forma gösterilir.
+//                    (filterOptions: (seçenekler, formDeğerleri, tablodakiSatırlar) => seçenekler — listeyi başka alana göre süzer;
+//                     help: (formDeğerleri, tümSeçenekler) => yazı — kutunun altında küçük açıklama;
+//                     attrs fonksiyon da olabilir: (formDeğerleri, tümSeçenekler) => ({ min, max }))
+//                    (dönen nesnede __error: 'mesaj' varsa değerler yine doldurulur, mesaj forma yazılır)
+//  fieldChangeOnEdit: true ise onFieldChange düzenleme formunda da çalışır
+//  onOpenNew       : yeni kayıt formu açılınca çağrılır, async () => ({ alan: değer }) | null (örn. önerilen kuyruk no)
 //  valuesToPayload : form değerlerini -> API'ye gidecek JSON'a çevirir
 //  itemName        : silme sorusunda görünecek ad
 //  deleteWarning   : silme sorusuna eklenecek uyarı (isteğe bağlı)
 //  rowActions      : satıra ekstra buton eklemek için (isteğe bağlı):
-//                    (satır, { reload, notify }) => JSX
+//                    (satır, { reload, notify, openNew }) => JSX
+//                    openNew(değerler): yeni kayıt formunu hazır değerlerle açar
 function AdminCrudPage({
   title,
   hint,
@@ -39,6 +46,8 @@ function AdminCrudPage({
   deleteWarning,
   rowActions,
   onFieldChange,
+  onOpenNew,
+  fieldChangeOnEdit = false,
 }) {
   const [rows, setRows] = useState([])
   const [options, setOptions] = useState({}) // seçim kutuları için: { alanAdı: [{ value, label }] }
@@ -94,6 +103,23 @@ function AdminCrudPage({
     setValues(emptyValues(fields))
     setFormError('')
     setFormOpen(true)
+    if (onOpenNew) {
+      const token = ++changeToken.current
+      onOpenNew()
+        .then((extra) => {
+          if (token === changeToken.current && extra) setValues((current) => ({ ...current, ...extra }))
+        })
+        .catch(() => {}) // öneri gelmezse form boş kalır, sorun değil
+    }
+  }
+
+  // Yeni kayıt formunu hazır değerlerle aç (örn. "dönüş hattı oluştur" butonu)
+  function openNewWith(initial) {
+    setEditingId(null)
+    setValues({ ...emptyValues(fields), ...initial })
+    setFormError('')
+    setFormOpen(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function openEditForm(row) {
@@ -110,17 +136,24 @@ function AdminCrudPage({
     setFormError('')
   }
 
+  // Bir alanın seçenekleri: sabit liste ya da sunucudan gelen, istenirse başka alana göre süzülmüş
+  function optionsFor(field) {
+    const all = field.options ?? options[field.name] ?? []
+    return field.filterOptions ? field.filterOptions(all, values, rows) : all
+  }
+
   async function handleChange(name, value) {
     const next = { ...values, [name]: value }
     setValues(next)
-    if (!onFieldChange || editingId !== null) return
+    if (!onFieldChange || (editingId !== null && !fieldChangeOnEdit)) return
 
     const token = ++changeToken.current
     try {
       const extra = await onFieldChange(next, name)
       if (token !== changeToken.current) return
-      if (extra) setValues((current) => ({ ...current, ...extra }))
-      setFormError('')
+      const { __error: softError, ...fieldValues } = extra ?? {}
+      if (extra) setValues((current) => ({ ...current, ...fieldValues }))
+      setFormError(softError ?? '') // __error: değerler yine doldurulur ama uyarı gösterilir
     } catch (err) {
       if (token === changeToken.current) setFormError(err.message)
     }
@@ -212,7 +245,7 @@ function AdminCrudPage({
                         <SearchSelect
                           value={values[field.name]}
                           onChange={(v) => handleChange(field.name, v)}
-                          options={field.options ?? options[field.name] ?? []}
+                          options={optionsFor(field)}
                           required={field.required !== false}
                         />
                       ) : field.type === 'select' ? (
@@ -222,7 +255,7 @@ function AdminCrudPage({
                           required={field.required !== false}
                         >
                           <option value="">{field.required === false ? 'Belirtilmedi' : 'Seçiniz'}</option>
-                          {(field.options ?? options[field.name] ?? []).map((option) => (
+                          {optionsFor(field).map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
@@ -234,9 +267,10 @@ function AdminCrudPage({
                           value={values[field.name]}
                           onChange={(e) => handleChange(field.name, e.target.value)}
                           required
-                          {...field.attrs}
+                          {...(typeof field.attrs === 'function' ? field.attrs(values, options) : field.attrs)}
                         />
                       )}
+                      {field.help && <small className="field-help">{field.help(values, options)}</small>}
                     </label>
                   ))}
                 </div>
@@ -277,6 +311,7 @@ function AdminCrudPage({
                         {rowActions?.(row, {
                           reload: () => setReloadKey((key) => key + 1),
                           notify: setNotice,
+                          openNew: openNewWith,
                         })}
                         <button className="small" onClick={() => openEditForm(row)}>
                           Düzenle

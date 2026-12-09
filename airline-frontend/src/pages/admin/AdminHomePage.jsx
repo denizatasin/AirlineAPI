@@ -1,7 +1,7 @@
 // Yönetim kartları: Admin'in erişebildiği tüm yönetim alanları
 const MANAGEMENT_CARDS = [
   { page: 'dashboard', title: 'İstatistikler', text: 'Gelir, doluluk, en çok satan hatlar ve kabin dağılımı.' },
-  { page: 'flights', title: 'Uçuşlar', text: 'Uçuşları listele, ara; tek tek veya tarih aralığı / birden fazla hatla toplu uçuş ekle, tarihini değiştir veya sil.' },
+  { page: 'flights', title: 'Uçuşlar', text: 'Uçuşları listele, ara, uçuş ekle (birden fazla hat ve tarih aralığıyla), tarihini değiştir veya sil.' },
   { page: 'tickets', title: 'Tüm Biletler', text: 'Biletleri listele, durumunu değiştir, yeni bilet ekle veya sil.' },
   { page: 'schedules', title: 'Uçuş Hatları', text: 'Sabit uçuş tarifelerini ekle, düzenle ve sil.' },
   { page: 'aircrafts', title: 'Uçaklar', text: 'Filodaki uçakları ekle, düzenle ve sil.' },

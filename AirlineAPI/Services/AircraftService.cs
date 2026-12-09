@@ -13,19 +13,56 @@ public class AircraftService : IAircraftService
         _logger=logger;
         _context=context;
     }
-    private static readonly Dictionary<string,string[]> ValidModelsByManufacturer=new()
+    /// <summary>Checks manufacturer, model and the capacity range of that model. Throws a Turkish message on failure.</summary>
+    private static void ValidateTypeAndCapacity(Aircraft aircraft)
     {
-        {"Boeing",new[]{"B737-800","B737 MAX 8","B737 MAX 9","B737-900ER","B777-300ER","B787-9 Dreamliner"}},
-        {"Airbus",new[]{"A320-200","A320neo","A321-200","A321neo","A330-200","A330-300","A350-900"}}
-    };
-    private static bool IsValidModel(string manufacturer,string model)
-    {
-        return ValidModelsByManufacturer.TryGetValue(manufacturer,out var models) && models.Contains(model);
+        if(!AircraftCatalog.ModelsByManufacturer.TryGetValue(aircraft.Manufacturer,out var models))
+        {
+            throw new InvalidOperationException($"Geçersiz üretici '{aircraft.Manufacturer}'. Sadece 'Airbus' ve 'Boeing' kabul edilir.");
+        }
+        var info=models.FirstOrDefault(m=>m.Name==aircraft.Model);
+        if(info==null)
+        {
+            throw new InvalidOperationException($"'{aircraft.Model}' modeli '{aircraft.Manufacturer}' için geçersiz. {aircraft.Manufacturer} için geçerli modeller: {string.Join(", ",models.Select(m=>m.Name))}");
+        }
+        if(aircraft.Capacity<info.MinCapacity || aircraft.Capacity>info.MaxCapacity)
+        {
+            throw new InvalidOperationException($"{info.Name} için kapasite {info.MinCapacity} ile {info.MaxCapacity} arasında olmalı (girilen: {aircraft.Capacity}).");
+        }
     }
-    private static readonly string[] ValidManufacturers={"Boeing","Airbus"};
-    private static bool IsValidManufacturer(string manufacturer)
+    /// <summary>Next tail number suggestion: the last added TC-XXX plus one letter step (TC-JDM -> TC-JDN). First one is TC-JAA.</summary>
+    public async Task<string> GetNextTailNumberAsync()
     {
-        return ValidManufacturers.Contains(manufacturer);
+        var taken=(await _context.Aircrafts.AsNoTracking().Select(a=>a.TailNumber).ToListAsync()).ToHashSet();
+        var last=await _context.Aircrafts.AsNoTracking()
+            .Where(a=>a.TailNumber.StartsWith("TC-"))
+            .OrderByDescending(a=>a.Id)
+            .Select(a=>a.TailNumber)
+            .FirstOrDefaultAsync();
+        string suffix=last!=null && last.Length==6 ? last.Substring(3) : "JAA";
+        for(int i=0;i<26*26*26;i++)
+        {
+            suffix=NextSuffix(suffix);
+            if(!taken.Contains("TC-"+suffix))
+            {
+                return "TC-"+suffix;
+            }
+        }
+        throw new InvalidOperationException("Boş kuyruk numarası kalmadı.");
+    }
+    private static string NextSuffix(string suffix)
+    {
+        var chars=suffix.ToCharArray();
+        for(int i=chars.Length-1;i>=0;i--)
+        {
+            if(chars[i]<'Z')
+            {
+                chars[i]++;
+                return new string(chars);
+            }
+            chars[i]='A';
+        }
+        return new string(chars);
     }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -45,17 +82,7 @@ public class AircraftService : IAircraftService
     }
     public async Task<bool> AddAircraftAsync(Aircraft aircraft)
     {
-        if(!IsValidManufacturer(aircraft.Manufacturer))
-        {
-            _logger.LogWarning("Aircraft addition failed. Invalid manufacturer: {Manufacturer}", aircraft.Manufacturer);
-            throw new InvalidOperationException($"Geçersiz üretici '{aircraft.Manufacturer}'. Sadece 'Airbus' ve 'Boeing' kabul edilir."); 
-        }
-        if(!IsValidModel(aircraft.Manufacturer,aircraft.Model))
-        {
-            string validModelsMessage = ValidModelsByManufacturer.TryGetValue(aircraft.Manufacturer, out var validModels)? string.Join(", ", validModels) : "unknown manufacturer";
-            _logger.LogWarning("Aircraft addition failed. Invalid model '{Model}' for manufacturer '{Manufacturer}'", aircraft.Model, aircraft.Manufacturer);
-            throw new InvalidOperationException($"'{aircraft.Model}' modeli '{aircraft.Manufacturer}' için geçersiz. {aircraft.Manufacturer} için geçerli modeller: {validModelsMessage}");
-        }
+        ValidateTypeAndCapacity(aircraft);
         bool exists=await _context.Aircrafts.AnyAsync(a=>a.TailNumber==aircraft.TailNumber);
         if(exists)
         {
@@ -76,16 +103,7 @@ public class AircraftService : IAircraftService
             _logger.LogWarning("Aircraft update failed. Aircraft ID {AircraftId} not found.", id);
             return false;
         }
-        if(!IsValidManufacturer(updatedAircraft.Manufacturer))
-        {
-            _logger.LogWarning("Aircraft update failed. Invalid manufacturer: {Manufacturer}", updatedAircraft.Manufacturer);
-            throw new InvalidOperationException($"Geçersiz üretici '{updatedAircraft.Manufacturer}'. Sadece 'Airbus' ve 'Boeing' kabul edilir."); 
-        } 
-        if(!IsValidModel(updatedAircraft.Manufacturer,updatedAircraft.Model))
-        {
-            _logger.LogWarning("Aircraft update failed. Invalid model '{Model}' for manufacturer '{Manufacturer}'", updatedAircraft.Model, updatedAircraft.Manufacturer);
-            throw new InvalidOperationException($"'{updatedAircraft.Model}' modeli '{updatedAircraft.Manufacturer}' için geçersiz.");
-        } 
+        ValidateTypeAndCapacity(updatedAircraft);
         if(await _context.Aircrafts.AnyAsync(a=>a.TailNumber==updatedAircraft.TailNumber && a.Id!=id))
         {
             throw new InvalidOperationException($"'{updatedAircraft.TailNumber}' kuyruk numarası başka bir uçağa ait.");

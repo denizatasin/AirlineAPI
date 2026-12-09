@@ -29,6 +29,23 @@ public class DestinationService:IDestinationService
         }        
         return true;
     }
+    /// <summary>Flight-number ranges must not overlap: a number belongs to exactly one city.</summary>
+    private async Task EnsureRangeIsFreeAsync(int rangeStart,int rangeEnd,int? excludeId)
+    {
+        var clash=await _context.Destinations.AsNoTracking()
+            .FirstOrDefaultAsync(d=>d.Id!=excludeId && d.RangeStart<=rangeEnd && d.RangeEnd>=rangeStart);
+        if(clash!=null)
+        {
+            throw new InvalidOperationException($"{rangeStart}-{rangeEnd} aralığı {clash.City} şehrinin aralığıyla ({clash.RangeStart}-{clash.RangeEnd}) çakışıyor. Başka bir aralık seç.");
+        }
+    }
+    /// <summary>Suggests a free block of 6 flight numbers after the highest used number (start rounded up to a multiple of 10).</summary>
+    public async Task<(int RangeStart,int RangeEnd)> GetNextFreeRangeAsync()
+    {
+        int maxEnd=await _context.Destinations.AnyAsync() ? await _context.Destinations.MaxAsync(d=>d.RangeEnd) : 0;
+        int start=((maxEnd+1+9)/10)*10;
+        return (start,start+5);
+    }
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -52,6 +69,11 @@ public class DestinationService:IDestinationService
             _logger.LogWarning("Destination creation failed. Range validation error: {Error}", rangeError);
             throw new InvalidOperationException(rangeError);
         }
+        await EnsureRangeIsFreeAsync(destination.RangeStart,destination.RangeEnd,null);
+        if(await _context.Destinations.AnyAsync(d=>d.City==destination.City))
+        {
+            throw new InvalidOperationException($"{destination.City} zaten eklenmiş.");
+        }
         _context.Destinations.Add(destination);
         await _context.SaveChangesAsync();
 
@@ -70,6 +92,11 @@ public class DestinationService:IDestinationService
         {
             _logger.LogWarning("Destination update failed. Range validation error: {Error}", rangeError);
             throw new InvalidOperationException(rangeError);
+        }
+        await EnsureRangeIsFreeAsync(updatedDestination.RangeStart,updatedDestination.RangeEnd,id);
+        if(await _context.Destinations.AnyAsync(d=>d.City==updatedDestination.City && d.Id!=id))
+        {
+            throw new InvalidOperationException($"{updatedDestination.City} zaten eklenmiş.");
         }
         existingDestination.City=updatedDestination.City;
         existingDestination.RangeStart=updatedDestination.RangeStart;

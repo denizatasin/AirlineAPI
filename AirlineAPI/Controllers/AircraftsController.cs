@@ -29,6 +29,21 @@ public class AircraftsController : ControllerBase
         var response=aircrafts.Select(aircraft=>aircraft.ToResponse()).ToList();
         return Ok(response);
     }
+    [HttpGet("catalog")]
+    public IActionResult GetCatalog()
+    {
+        var catalog=AircraftCatalog.ModelsByManufacturer.Select(pair=>new
+        {
+            manufacturer=pair.Key,
+            models=pair.Value.Select(m=>new{name=m.Name,minCapacity=m.MinCapacity,maxCapacity=m.MaxCapacity,wideBody=m.WideBody})
+        });
+        return Ok(catalog);
+    }
+    [HttpGet("next-tail-number")]
+    public async Task<IActionResult> GetNextTailNumber()
+    {
+        return Ok(new{tailNumber=await _aircraftService.GetNextTailNumberAsync()});
+    }
     [HttpGet("{id}")]
     public async Task<ActionResult<AircraftResponse>> GetAircraft(int id)
     {
@@ -50,7 +65,7 @@ public class AircraftsController : ControllerBase
             if(!added)
             {
                 _logger.LogWarning("Failed to add aircraft. Tail number '{TailNumber}' already exists.",aircraft.TailNumber);
-                return Conflict($"Aircraft with Tail number '{aircraft.TailNumber}' already exists.");
+                return Conflict($"'{aircraft.TailNumber}' kuyruk numarası zaten başka bir uçağa ait.");
             }
             _logger.LogInformation("Aircraft with ID {AircraftId} created via HTTP POST.",aircraft.Id);
             return CreatedAtAction(nameof(GetAircraft),new{id=aircraft.Id}, aircraft.ToResponse());

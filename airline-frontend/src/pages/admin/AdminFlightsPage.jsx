@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { authFetch, readError } from '../../shared/api'
 import { cityLabel, formatDate, formatPrice, formatTime } from '../../shared/format'
-import SearchSelect from '../../components/SearchSelect'
 import SearchMultiSelect from '../../components/SearchMultiSelect'
 
 const PAGE_SIZE = 50 // tabloda bir seferde gösterilecek uçuş sayısı
@@ -76,12 +75,11 @@ function AdminFlightsPage() {
   const [schedules, setSchedules] = useState([]) // seçilebilecek uçuş hatları
   const [formOpen, setFormOpen] = useState(false)
   const [editingFlight, setEditingFlight] = useState(null) // null = yeni uçuş
-  const [formScheduleId, setFormScheduleId] = useState('')
   const [formDate, setFormDate] = useState('')
-  const [repeatMode, setRepeatMode] = useState(false) // true = tekrarlı (toplu) ekleme
   const [repeatIds, setRepeatIds] = useState([]) // seçilen hatların id'leri (string)
   const [endDate, setEndDate] = useState('')
   const [weekdays, setWeekdays] = useState([]) // 0=Pazar ... 6=Cumartesi
+  const lastDate = endDate || formDate // bitiş boşsa sadece başlangıç günü
   const [formError, setFormError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -130,9 +128,7 @@ function AdminFlightsPage() {
 
   function openNewForm() {
     setEditingFlight(null)
-    setFormScheduleId('')
     setFormDate('')
-    setRepeatMode(false)
     setRepeatIds([])
     setEndDate('')
     setWeekdays([])
@@ -161,26 +157,21 @@ function AdminFlightsPage() {
     setNotice(null)
 
     try {
-      if (!editingFlight && repeatMode) {
-        await submitRepeat()
+      if (!editingFlight) {
+        await submitAdd()
         return
       }
-      const response = editingFlight
-        ? await authFetch(`/api/Flights/${editingFlight.id}`, {
-            method: 'PUT',
-            body: JSON.stringify({ date: formDate }),
-          })
-        : await authFetch('/api/Flights', {
-            method: 'POST',
-            body: JSON.stringify({ flightScheduleId: Number(formScheduleId), date: formDate }),
-          })
+      const response = await authFetch(`/api/Flights/${editingFlight.id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ date: formDate }),
+      })
 
       if (!response.ok) {
         setFormError(await readError(response))
         return
       }
       closeForm()
-      setNotice({ type: 'success', text: editingFlight ? 'Uçuş tarihi güncellendi.' : 'Uçuş eklendi.' })
+      setNotice({ type: 'success', text: 'Uçuş tarihi güncellendi.' })
       setReloadKey((k) => k + 1)
     } catch {
       setFormError('Sunucuya ulaşılamadı. API açık mı?')
@@ -189,12 +180,12 @@ function AdminFlightsPage() {
     }
   }
 
-  async function submitRepeat() {
+  async function submitAdd() {
     if (repeatIds.length === 0) {
       setFormError('En az bir uçuş hattı seç.')
       return
     }
-    if (endDate < formDate) {
+    if (lastDate < formDate) {
       setFormError('Bitiş tarihi başlangıç tarihinden önce olamaz.')
       return
     }
@@ -203,7 +194,7 @@ function AdminFlightsPage() {
       body: JSON.stringify({
         flightScheduleIds: repeatIds.map(Number),
         startDate: formDate,
-        endDate,
+        endDate: lastDate,
         daysOfWeek: weekdays,
       }),
     })
@@ -248,7 +239,7 @@ function AdminFlightsPage() {
     value: String(s.id),
     label: `${s.flightNumber} · ${cityLabel(s.departure)} → ${cityLabel(s.arrival)} · ${formatTime(s.departureTime)}`,
   }))
-  const repeatInfo = countMatchingDays(formDate, endDate, weekdays)
+  const repeatInfo = countMatchingDays(formDate, lastDate, weekdays)
   const repeatTotal = repeatInfo.days * repeatIds.length
 
   const term = search.trim().toLowerCase()
@@ -263,7 +254,7 @@ function AdminFlightsPage() {
     <>
       <h1>Uçuşlar</h1>
       <p className="hint">
-        Oluşturulmuş (tarihli) uçuşlar. Yeni uçuş ekleyebilir, tarihini değiştirebilirsin.
+        Oluşturulmuş (tarihli) uçuşlar. Uçuş ekleyebilir (tek gün, tarih aralığı, birden fazla hat), tarihini değiştirebilirsin.
         Bileti satılmış bir uçuş silinemez.
       </p>
 
@@ -275,7 +266,7 @@ function AdminFlightsPage() {
         <>
           <div className="crud-toolbar">
             <button className="small" onClick={openNewForm}>
-              + Yeni Uçuş
+              + Uçuş Ekle
             </button>
           </div>
 
@@ -284,43 +275,19 @@ function AdminFlightsPage() {
               <h2>
                 {editingFlight
                   ? `${editingFlight.flightNumber} uçuşunun tarihini değiştir`
-                  : 'Yeni uçuş'}
+                  : 'Uçuş ekle'}
               </h2>
               {formError && <div className="message error">{formError}</div>}
               <form onSubmit={handleSubmit}>
                 <div className="crud-fields">
                   {!editingFlight && (
-                    <div className="mode-switch">
-                      <label className="check">
-                        <input type="radio" checked={!repeatMode} onChange={() => setRepeatMode(false)} />
-                        Tek uçuş
-                      </label>
-                      <label className="check">
-                        <input type="radio" checked={repeatMode} onChange={() => setRepeatMode(true)} />
-                        Tekrarlı ekle (birden fazla gün / hat)
-                      </label>
-                    </div>
-                  )}
-                  {!editingFlight && !repeatMode && (
-                    <label>
-                      Uçuş hattı
-                      <SearchSelect
-                        value={formScheduleId}
-                        onChange={setFormScheduleId}
-                        options={scheduleOptions}
-                        placeholder="Yaz: örn. new yor, TK1, izmir"
-                        required
-                      />
-                    </label>
-                  )}
-                  {!editingFlight && repeatMode && (
                     <div className="repeat-lines">
                       <span className="field-title">Uçuş hatları (birden fazla seçebilirsin)</span>
                       <SearchMultiSelect values={repeatIds} onChange={setRepeatIds} options={scheduleOptions} />
                     </div>
                   )}
                   <label>
-                    {repeatMode && !editingFlight ? 'Başlangıç tarihi' : 'Tarih'}
+                    {editingFlight ? 'Tarih' : 'Başlangıç tarihi'}
                     <input
                       type="date"
                       min={toDateInputValue(now)}
@@ -329,16 +296,15 @@ function AdminFlightsPage() {
                       required
                     />
                   </label>
-                  {!editingFlight && repeatMode && (
+                  {!editingFlight && (
                     <>
                       <label>
-                        Bitiş tarihi
+                        Bitiş tarihi (boş bırakırsan sadece başlangıç günü)
                         <input
                           type="date"
                           min={formDate || toDateInputValue(now)}
                           value={endDate}
                           onChange={(e) => setEndDate(e.target.value)}
-                          required
                         />
                       </label>
                       <div className="range-shortcuts">
@@ -388,15 +354,15 @@ function AdminFlightsPage() {
                         {repeatInfo.tooLong
                           ? `Tarih aralığı en fazla ${MAX_DAYS} gün olabilir.`
                           : repeatIds.length === 0 || repeatInfo.days === 0
-                            ? 'Hat ve tarih aralığı seçince kaç uçuş oluşacağı burada görünür.'
-                            : `${repeatIds.length} hat × ${repeatInfo.days} gün = en fazla ${repeatTotal} uçuş oluşturulacak${weekdays.length === 0 ? ' (her gün)' : ''} (zaten var olanlar ve geçmiş saatler atlanır).`}
+                            ? 'Hat ve tarih seçince kaç uçuş oluşacağı burada görünür.'
+                            : `${repeatIds.length} hat × ${repeatInfo.days} gün = en fazla ${repeatTotal} uçuş oluşturulacak${weekdays.length === 0 && repeatInfo.days > 1 ? ' (her gün)' : ''} (zaten var olanlar ve geçmiş saatler atlanır).`}
                       </div>
                     </>
                   )}
                 </div>
                 <div className="crud-buttons">
                   <button type="submit" disabled={saving}>
-                    {saving ? 'Kaydediliyor...' : repeatMode && !editingFlight ? 'Uçuşları oluştur' : 'Kaydet'}
+                    {saving ? 'Kaydediliyor...' : editingFlight ? 'Kaydet' : 'Uçuşları oluştur'}
                   </button>
                   <button type="button" className="small danger" onClick={closeForm}>
                     Vazgeç
@@ -434,7 +400,7 @@ function AdminFlightsPage() {
 
           {filtered.length === 0 ? (
             <div className="message">
-              Gösterilecek uçuş yok. “+ Yeni Uçuş” ile tekrarlı ekleme yaparak uçuş oluşturabilirsin.
+              Gösterilecek uçuş yok. “+ Uçuş Ekle” ile uçuş oluşturabilirsin.
             </div>
           ) : (
             <div className="table-wrap">

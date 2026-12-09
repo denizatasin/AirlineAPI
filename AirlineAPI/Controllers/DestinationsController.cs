@@ -19,6 +19,13 @@ public class DestinationsController: ControllerBase
         _logger=logger;
         _destinationService=destinationService;
     }
+    [Authorize(Roles ="Admin")]
+    [HttpGet("next-range")]
+    public async Task<IActionResult> GetNextRange()
+    {
+        var (rangeStart,rangeEnd)=await _destinationService.GetNextFreeRangeAsync();
+        return Ok(new{rangeStart,rangeEnd});
+    }
     [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<DestinationResponse>>> GetAllDestinations()

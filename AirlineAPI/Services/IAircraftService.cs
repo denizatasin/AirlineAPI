@@ -9,4 +9,5 @@ public interface IAircraftService
     Task<bool> AddAircraftAsync(Aircraft aircraft);
     Task<bool> UpdateAircraftAsync(int id, Aircraft updatedAircraft);
     Task<bool> DeleteAircraftAsync(int id);
+    Task<string> GetNextTailNumberAsync();
 }
